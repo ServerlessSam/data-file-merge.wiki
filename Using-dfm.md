@@ -1,5 +1,4 @@
-# Using dfm
-## As a CLI Tool
+# As a CLI Tool
 ...
-## As a Python Package
+# As a Python Package
 ...
