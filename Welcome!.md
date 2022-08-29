@@ -1,4 +1,4 @@
-# Welcome to **data-file-merge** - the open-source tool for programatically merging data files!
+# Welcome to **data-file-merge**: The open-source tool for programatically merging data files!
 
 **data-file-merge** (denoted as **dfm** from now on) can be used as a python library or a standalone CLI. The project's documentation will assist you in:
 * Installing and using **dfm**
