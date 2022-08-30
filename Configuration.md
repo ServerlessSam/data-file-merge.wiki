@@ -64,7 +64,7 @@ In addition you can also use [substitution](#filelocationpathsubssubstitutions)
  placeholders which will be substituted when searching for paths. These use the `${<key>}` syntax and the value of `<key>` will correspond to a key from the [substitution object](#filelocationpathsubssubstitutions)
 .
 
-### FileLocation.PathSubs
+### FileLocation.PathSubs (Optional)
 See [Substitutions](#filelocationpathsubssubstitutions)
 
 #### FileLocation.PathSubs.Substitutions
@@ -125,10 +125,12 @@ e.g `FromCamelToUpper` or `FromPacalToSnake`
 
 ## Example 1
 
+A generic example.
+
 ### Directory Structure
 
 ```
-example1
+/example1
 │
 └───folder1
 │   │   file011.json
@@ -137,9 +139,153 @@ example1
 │   └───subfolder1
 │       │   file111.json
 │       │   file112.json
-│       │   ...
 │   
 └───folder2
-    │   file021.json
-    │   file022.json
+```
+
+### Source Files' Content
+Each file contains the key `ThisFileIsCalled` and it's value is the file name:
+```json
+{
+   "ThisFileIsCalled" : "fileXXX"
+}
+```
+
+### Config file
+```json
+{
+    "SourceFiles" : [
+        {
+            "SourceFileLocation" : {
+                "Path" : "/folder1/**.json",
+            },
+            "SourceFileRoot" : "$.ThisFileIsCalled",
+            "DestinationFileContent" : "$.FileNames"
+        }
+    ],
+    "DestinationFile" : {
+        "DestinationFileLocation" : {
+            "Path" : "/folder2/filenames.json"
+        }
+    }
+}
+```
+
+### Outcome
+
+The contents of `/folder2/filenames.json` would become:
+
+```json
+{
+    FileNames : [
+        "file011",
+        "file012",
+        "file111",
+        "file112"
+    ]
+}
+```
+
+## Example 2
+
+An AWS CloudFormation example
+
+### Directory Structure
+```
+/my-app-iac
+└───resources
+│   └───ec2
+│   │    └───vpc
+│   │    │    └───vpc.json
+│   │    └───subnet
+│   │    │    └───publicSubnet.json
+│   │    │    └───privateSubnet.json
+│   │    └───instance
+│   │    │    └───my-app-server.json
+│   └───iam
+│        └───role 
+│   │    │    └───my-app-server-role.json
+│   └───s3
+│        └───bucket
+│   │    │    └───my-app-bucket.json
+│   │    │
+└───resourceless-template.json
+```
+
+### Source Files' Content
+Each resource file contains a dictionary that defines an AWS Cloudformation Resource.
+```json
+{
+    "DfmVpc": {
+        "Type": "AWS::EC2::VPC",
+        "Properties": {
+            "CidrBlock": "10.0.0.0/20",
+            "EnableDnsHostnames": true,
+            "EnableDnsSupport": true
+        }
+    }
+}
+```
+
+The `resourceless-template.json` file is an AWS CloudFormation template needing resources to populate it.
+```json
+{
+    "AWSTemplateFormatVersion":"2010-09-09",
+    "Description":"This is an example template for data-file-merge",
+    "Resources":{},
+    "Outputs":{}
+ }
+```
+
+### Config File
+
+```json
+{
+    "SourceFiles" : [
+        {
+            "SourceFileLocation" : {
+                "Path" : "/my-app-iac/resourceless-template.json",
+            },
+            "SourceFileRoot" : "$",
+            "DestinationFileContent" : "$"
+        },
+        {
+            "SourceFileLocation" : {
+                "Path" : "/my-app-iac/resources/**/*.json",
+            },
+            "SourceFileRoot" : "$",
+            "DestinationFileContent" : "$.Resources"
+        }
+     ],
+    "DestinationFile" : {
+        "DestinationFileLocation" : {
+            "Path" : "/my-app-iac/complete-template.json"
+        }
+    }
+}
+```
+
+### Outcome
+
+A file is fully functioning CloudFormation template is created at `/my-app-iac/complete-template.json` with the following content:
+
+```json
+{
+    "AWSTemplateFormatVersion":"2010-09-09",
+    "Description":"This is an example template for data-file-merge",
+    "Resources":{
+        {
+            "DfmVpc": {
+                "Type": "AWS::EC2::VPC",
+                "Properties": {
+                    "CidrBlock": "10.0.0.0/20",
+                    "EnableDnsHostnames": true,
+                    "EnableDnsSupport": true
+                }
+            }
+        },
+        ....
+    },
+    "Outputs":{}
+ }
 ```
