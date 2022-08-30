@@ -1,4 +1,4 @@
-# Dfm Config File
+# The data-file-merge Config File
 The dfm config file defines a set of rules for how you'd like to merge your data files. The file itself has the following structure:
 ```json
 {
