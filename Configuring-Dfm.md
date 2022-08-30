@@ -13,7 +13,7 @@ The dfm config file defines a set of rules for how you'd like to merge your data
 ```
 
 ## SourceFile
-A source file object contains all the information needed for *dfm* to extract data from one or more data files at a given node within each:
+A source file object contains all the information needed for *dfm* to extract data from one or more data files at a given node:
 ```json
 {
     "SourceFileLocation" : <FileLocation>
@@ -26,11 +26,13 @@ A source file object contains all the information needed for *dfm* to extract da
 See [FileLocation](#filelocation)
 
 ### SourceFile.SourceFileRoot
+A string following json-path dollar-notation syntax. The json-path points to the node to treat as the root node when extracting data from the source file(s).
 
 ### SourceFile.DestinationFileContent
+A string following json-path dollar-notation syntax. The json-path points to the node to treat as the root node when merging extracted data into the destination file.
 
 ## DestinationFile
-A destination file object contains all the information needed for *dfm* to write data to one (or more?) files at a given node:
+A destination file object contains all the information needed for **dfm** to write data to a file at a given node:
 ```json
 {
     "DestinationFileLocation" : <FileLocation>
