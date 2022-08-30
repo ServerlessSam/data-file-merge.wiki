@@ -112,7 +112,7 @@ A regex expression to query a string against. It must contain named or un-named 
 The name of the capture group to extract the value from. This can be the string name of a named capture group or the index of an un-named capture group.
 
 ### FileLocation.PathSubs.Substitutions.NamingConvention (Optional)
-An optional parameter which will convert from one established naming convention to another. The value must be of the form `From<Convention1>To<Convention2> where the supported conventions are:
+An optional parameter which will convert from one established naming convention to another. The value must be of the form `FromXToY` where the supported conventions are:
 * camelCase
 * PascalCase
 * snake_case
