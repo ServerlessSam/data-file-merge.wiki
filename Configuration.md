@@ -120,3 +120,26 @@ An optional parameter which will convert from one established naming convention 
 * lowercase
 
 e.g `FromCamelToUpper` or `FromPacalToSnake`
+
+# Examples
+
+## Example 1
+
+### Directory Structure
+
+```
+example1
+│
+└───folder1
+│   │   file011.json
+│   │   file012.json
+│   │
+│   └───subfolder1
+│       │   file111.json
+│       │   file112.json
+│       │   ...
+│   
+└───folder2
+    │   file021.json
+    │   file022.json
+```
