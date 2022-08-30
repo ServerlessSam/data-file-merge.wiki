@@ -1,0 +1,118 @@
+# Dfm Config File
+The dfm config file defines a set of rules for how you'd like to merge your data files. The file itself has the following structure:
+```json
+{
+    "SourceFiles" : [
+        <SourceFile>,
+        <SourceFile>,
+        ...
+    ],
+    "DestinationFile" : <DestinationFile>
+   }
+}
+```
+
+## SourceFile
+A source file object contains all the information needed for *dfm* to extract data from one or more data files at a given node within each:
+```json
+{
+    "SourceFileLocation" : <FileLocation>
+    "SourceFileRoot" : str,
+    "DestinationFileContent" : str
+}
+```
+
+### SourceFile.SourceFileLocation
+See [FileLocation](#filelocation)
+
+### SourceFile.SourceFileRoot
+
+### SourceFile.DestinationFileContent
+
+## DestinationFile
+A destination file object contains all the information needed for *dfm* to write data to one (or more?) files at a given node:
+```json
+{
+    "DestinationFileLocation" : <FileLocation>
+}
+```
+
+### DestinationFile.DestinationFileLocation
+See [FileLocation](#filelocation)
+
+## FileLocation
+A file location object contains all the information needed to identify one or more files on your local file system:
+```json
+{
+    "Path" : str,
+    "PathSubs" : <Substitutions>
+    }
+}
+```
+
+### FileLocation.Path
+Path is string containing a complete local path to one or more files. E.g `/foo/bar.py` The string supports pathlib syntax so the following can also be used:
+* Asterisk wildcarding: e.g:
+* > `/foo/*.py` would find `/foo/bar.py` and `/foo/baz.py`
+* > `/*/bar.py` would find `foo/bar.py` and `/baz/bar.py`
+* Double asterisk wildcarding: e.g:
+* > `/**/bar.py` would find `/foo/bar.py` and `/foo/baz/bar.py`
+
+In addition you can also use [substitution](#substitutions) placeholders which will be substituted when searching for paths. These use the `${<key>}` syntax and the value of `<key>` will correspond to a key from the [substitution object](#substitutions).
+
+### FileLocation.PathSubs
+See [Substitutions](#Substitutions)
+
+#### FileLocation.PathSubs.Substitutions
+An object who's key represent a string to replace in the corresponding [path](#path). The value to substitute in is determined in the following order:
+* Initial substitution value is determined using the [type](#type) and [value](#value) keys.
+* This value is optionally passed into a regex query and a capture group is extracted if the [regex](#regex) key is present.
+* This capture group value is optionally converted to a new naming convention  if the [NamingConvention](#namingconvention) key is present.
+
+```json
+{
+    "Sub1" : {
+        "Type" : str,
+        "Value" : str,
+        "Regex" : <Regex> (optional)
+        "NamingConvention" : str (optional)
+    },
+    "Sub2" ...
+}
+```
+
+#### FileLocation.PathSubs.Substitutions.Type
+The type of substitution to make. It can be one of the following:
+* Literal: Will literally substitute `value` into the string.
+* Parameter: Will substitute in the value of the parameter with the key name `value`.
+* Key (Not supported yet): TBC
+* Content (Not supported yet): TBC
+
+#### FileLocation.PathSubs.Substitutions.Value
+The value is a string which will be used as part of the logic for the corresponding [substitution type](#type)
+
+#### FileLocation.PathSubs.Substitutions.Regex (Optional)
+The presence of a `Regex` key will execute a regex query against the current substitution value candidate. A particular named or un-named capture group value is then selected.
+
+```json
+{
+    "Expression" : str,
+    "CaptureGroup" : str | int
+}
+```
+
+#### FileLocation.PathSubs.Substitutions.Regex.Expression
+A regex expression to query a string against. It must contain named or un-named capture groups.
+
+#### FileLocation.PathSubs.Substitutions.Regex.CaptureGroup
+The name of the capture group to extract the value from. This can be the string name of a named capture group or the index of an un-named capture group.
+
+### FileLocation.PathSubs.Substitutions.NamingConvention (Optional)
+An optional parameter which will convert from one established naming convention to another. The value must be of the form `From<Convention1>To<Convention2> where the supported conventions are:
+* camelCase
+* PascalCase
+* snake_case
+* UPPERCASE
+* lowercase
+
+e.g `FromCamelToUpper` or `FromPacalToSnake`
