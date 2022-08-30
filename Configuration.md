@@ -60,18 +60,18 @@ Path is string containing a complete local path to one or more files. E.g `/foo/
 * Double asterisk wildcarding: e.g:
 * > `/**/bar.py` would find `/foo/bar.py` and `/foo/baz/bar.py`
 
-In addition you can also use [substitution](#fileLocation.pathSubs.substitutions)
- placeholders which will be substituted when searching for paths. These use the `${<key>}` syntax and the value of `<key>` will correspond to a key from the [substitution object](#fileLocation.pathSubs.substitutions)
+In addition you can also use [substitution](#fileLocation.pathsubs.substitutions)
+ placeholders which will be substituted when searching for paths. These use the `${<key>}` syntax and the value of `<key>` will correspond to a key from the [substitution object](#fileLocation.pathsubs.substitutions)
 .
 
 ### FileLocation.PathSubs
-See [Substitutions](#fileLocation.pathSubs.substitutions)
+See [Substitutions](#fileLocation.pathsubs.substitutions)
 
 #### FileLocation.PathSubs.Substitutions
 An object who's key represent a string to replace in the corresponding [path](#filelocation.path). The value to substitute in is determined in the following order:
-* Initial substitution value is determined using the [type](#fileLocation.pathSubs.substitutions.type) and [value](#fileLocation.pathSubs.substitutions.value) keys.
-* This value is optionally passed into a regex query and a capture group is extracted if the [regex](#fileLocation.pathSubs.substitutions.regex) key is present.
-* This capture group value is optionally converted to a new naming convention  if the [NamingConvention](#fileLocation.pathSubs.substitutions.namingconvention) key is present.
+* Initial substitution value is determined using the [type](#fileLocation.pathsubs.substitutions.type) and [value](#fileLocation.pathsubs.substitutions.value) keys.
+* This value is optionally passed into a regex query and a capture group is extracted if the [regex](#fileLocation.pathsubs.substitutions.regex) key is present.
+* This capture group value is optionally converted to a new naming convention  if the [NamingConvention](#fileLocation.pathsubs.substitutions.namingconvention) key is present.
 
 ```json
 {
@@ -93,7 +93,7 @@ The type of substitution to make. It can be one of the following:
 * Content (Not supported yet): TBC
 
 #### FileLocation.PathSubs.Substitutions.Value
-The value is a string which will be used as part of the logic for the corresponding [substitution type](#fileLocation.pathSubs.substitutions.type)
+The value is a string which will be used as part of the logic for the corresponding [substitution type](#fileLocation.pathsubs.substitutions.type)
 
 #### FileLocation.PathSubs.Substitutions.Regex (Optional)
 The presence of a `Regex` key will execute a regex query against the current substitution value candidate. A particular named or un-named capture group value is then selected.
