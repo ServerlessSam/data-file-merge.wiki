@@ -61,8 +61,25 @@ Path is string containing a complete local path to one or more files. E.g `/foo/
 * > `/**/bar.py` would find `/foo/bar.py` and `/foo/baz/bar.py`
 
 In addition you can also use [substitution](#filelocationpathsubssubstitutions)
- placeholders which will be substituted when searching for paths. These use the `${<key>}` syntax and the value of `<key>` will correspond to a key from the [substitution object](#filelocationpathsubssubstitutions)
-.
+ placeholders which will be substituted when searching for paths. These use the `${<key>}` syntax and the value of `<key>` will correspond to a key from the [substitution object](#filelocationpathsubssubstitutions). For example:
+
+```json
+{
+    "Path" : "/foo/${Bar}/${Baz}.json",
+    "PathSubs" : {
+        "Bar" : {
+            "Type" : "Literal,
+            "Value" : "hello",
+        },
+       "Baz" : {
+            "Type" : "Literal,
+            "Value" : "world",
+        }
+    }
+}
+```
+
+would provide the path `/foo/hello/world.json`
 
 ### FileLocation.PathSubs (Optional)
 See [Substitutions](#filelocationpathsubssubstitutions)
@@ -72,7 +89,7 @@ An object who's key represent a string to replace in the corresponding [path](#f
 * Initial substitution value is determined using the [type](#filelocationpathsubssubstitutionstype) and [value](#filelocationpathsubssubstitutionsvalue) keys.
 * This value is optionally passed into a regex query and a capture group is extracted if the [regex](#filelocationpathsubssubstitutionsregex) key is present.
 * This capture group value is optionally converted to a new naming convention  if the [NamingConvention](#filelocationpathsubssubstitutionsnamingconvention) key is present.
-
+ 
 ```json
 {
     "Sub1" : {
@@ -177,7 +194,7 @@ The contents of `/folder2/filenames.json` would become:
 
 ```json
 {
-    FileNames : [
+    "FileNames" : [
         "file011",
         "file012",
         "file111",
@@ -187,6 +204,177 @@ The contents of `/folder2/filenames.json` would become:
 ```
 
 ## Example 2
+
+Merging different source files to different nodes in the destination file.
+
+### Directory Structure
+
+```
+/example1
+│
+└───folder1
+│   │   file011.json
+│   │   file012.json
+│   │
+│   └───subfolder1
+│       │   file111.json
+│       │   file112.json
+│   
+└───folder2
+```
+
+## Source Files' Content
+Each file contains the key `ThisFileIsCalled` and it's value is the file name:
+```json
+{
+   "ThisFileIsCalled" : "fileXXX"
+}
+```
+
+### Config file
+```json
+{
+    "SourceFiles" : [
+        {
+            "SourceFileLocation" : {
+                "Path" : "/folder1/*.json",
+            },
+            "SourceFileRoot" : "$.ThisFileIsCalled",
+            "DestinationFileContent" : "$.FileNames"
+        },
+        {
+            "SourceFileLocation" : {
+                "Path" : "/folder1/subfolder1/*.json",
+            },
+            "SourceFileRoot" : "$.ThisFileIsCalled",
+            "DestinationFileContent" : "$.NestedFileNames"
+        }
+    ],
+    "DestinationFile" : {
+        "DestinationFileLocation" : {
+            "Path" : "/folder2/filenames.json"
+        }
+    }
+}
+```
+
+### Outcome
+
+The contents of `/folder2/filenames.json` would become:
+
+```json
+{
+    "FileNames" : [
+        "file011",
+        "file012"
+    ],
+    "NestedFileNames : [
+        "file111",
+        "file112"
+    ]
+}
+```
+
+## Example 3
+
+Using parameters, naming convention converters and regex.
+
+### Directory Structure
+
+```
+/example1
+│
+└───folder1
+│   │   file011.json
+│   │   file012.json
+│   │
+│   └───subfolder1
+│       │   file111.json
+│       │   file112.json
+│   
+└───folder2
+```
+
+## Source Files' Content
+Each file contains the key `ThisFileIsCalled` and it's value is the file name:
+```json
+{
+   "ThisFileIsCalled" : "fileXXX"
+}
+```
+
+### Config file
+```json
+{
+    "SourceFiles" : [
+        {
+            "SourceFileLocation" : {
+                "Path" : "/folder${FolderNumber}/*.json",
+            },
+            "PathSubs" : {
+                "FolderNumber" : {
+                    "Type" : "Literal,
+                    "Value" : "1",
+                }
+            },
+            "SourceFileRoot" : "$.ThisFileIsCalled",
+            "DestinationFileContent" : "$.FileNames"
+        },
+        {
+            "SourceFileLocation" : {
+                "Path" : "/folder${FolderNumber}/${SubFolderPrefix}folder${FolderNumber}/*.json",
+            },
+            "PathSubs" : {
+                "FolderNumber" : {
+                    "Type" : "Literal,
+                    "Value" : "1-2-345-once-i-caught-a-fish-alive",
+                    "Regex" : {
+                        "Expression" : "[^-]+?(?=-)",
+                        "CaptureGroup" : 0,
+                },
+                "SubFolderPrefix" : {
+                    "Type" : "Parameter,
+                    "Value" : "Prefix",
+                    "NamingConvention" : "FromPascalToLower"
+                },
+            },
+            "SourceFileRoot" : "$.ThisFileIsCalled",
+            "DestinationFileContent" : "$.FileNames"
+        }
+    ],
+    "DestinationFile" : {
+        "DestinationFileLocation" : {
+            "Path" : "/folder2/filenames.json"
+        }
+    }
+}
+```
+
+### Outcome
+
+When using the following parameters:
+```json
+{
+    "Prefix" : "Sub"
+}
+```
+
+The contents of `/folder2/filenames.json` would become:
+
+```json
+{
+    "FileNames" : [
+        "file011",
+        "file012"
+    ],
+    "NestedFileNames : [
+        "file111",
+        "file112"
+    ]
+}
+```
+
+## Example 4
 
 An AWS CloudFormation example
 
