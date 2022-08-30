@@ -87,10 +87,10 @@ An object who's key represent a string to replace in the corresponding [path](#f
 
 #### FileLocation.PathSubs.Substitutions.Type
 The type of substitution to make. It can be one of the following:
-* Literal: Will literally substitute `value` into the string.
-* Parameter: Will substitute in the value of the parameter with the key name `value`.
-* Key (Not supported yet): TBC
-* Content (Not supported yet): TBC
+* `Literal`: Will literally substitute `value` into the string.
+* `Parameter`: Will substitute in the value of the parameter with the key name `value`.
+* `Key` (Not supported yet): TBC
+* `Content` (Not supported yet): TBC
 
 #### FileLocation.PathSubs.Substitutions.Value
 The value is a string which will be used as part of the logic for the corresponding [substitution type](#filelocationpathsubssubstitutionstype)
