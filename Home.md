@@ -9,8 +9,8 @@ Welcome to **data-file-merge**: The open-source tool for programatically merging
 ## Summary
 
 **dfm** uses a set of rules in order to merge multiple data files (JSON currently only supported) into a single data file.
-**dfm** requires two things in order to run:
+**dfm** accepts two things in order to run:
 * A configuration file - The file containing the rules for **dfm** to follow
-* A set of key-value paired parameters - Parameters that can be used to control exactly what files are merged to/from per merge invocation
+* A set of key-value paired parameters (optional) - Parameters can be used to control exactly what files are merged to/from per merge invocation.
 
 An example CLI command would be `dfm merge -p key1:value1,key2:value2 <path to config file>`
