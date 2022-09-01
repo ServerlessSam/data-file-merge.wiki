@@ -314,7 +314,7 @@ Each file contains the key `ThisFileIsCalled` and it's value is the file name:
             },
             "PathSubs" : {
                 "FolderNumber" : {
-                    "Type" : "Literal,
+                    "Type" : "Literal",
                     "Value" : "1",
                 }
             },
@@ -368,7 +368,7 @@ The contents of `/folder2/filenames.json` would become:
         "file011",
         "file012"
     ],
-    "NestedFileNames : [
+    "NestedFileNames" : [
         "file111",
         "file112"
     ]
