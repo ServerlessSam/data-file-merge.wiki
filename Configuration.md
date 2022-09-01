@@ -470,8 +470,8 @@ A fully functioning CloudFormation template is created at `/my-app-iac/complete-
                 "EnableDnsHostnames": true,
                 "EnableDnsSupport": true
             }
-        }
-    ....
+        },
+        ....
     },
     "Outputs":{}
  }
