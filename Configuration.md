@@ -10,7 +10,7 @@ The **data file merge (dfm)** config file defines a set of rules for how you'd l
     "DestinationFile" : <DestinationFile>
 }
 ```
-The merging will occur in the order of this list.
+The merging will occur in the order of the `SourceFiles` list.
 
 ## SourceFile
 A source file object contains all the information needed for **dfm** to extract data from one or more data files at a given node:
