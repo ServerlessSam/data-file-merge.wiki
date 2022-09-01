@@ -1,5 +1,5 @@
 # The Data File Merge Config File
-The dfm config file defines a set of rules for how you'd like to merge your data files. The file itself has the following structure:
+The **dfm** config file defines a set of rules for how you'd like to merge your data files. The file itself has the following structure:
 ```json
 {
     "SourceFiles" : [
@@ -13,7 +13,7 @@ The dfm config file defines a set of rules for how you'd like to merge your data
 ```
 
 ## SourceFile
-A source file object contains all the information needed for *dfm* to extract data from one or more data files at a given node:
+A source file object contains all the information needed for **dfm** to extract data from one or more data files at a given node:
 ```json
 {
     "SourceFileLocation" : <FileLocation>
