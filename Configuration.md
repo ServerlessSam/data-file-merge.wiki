@@ -310,7 +310,7 @@ Each file contains the key `ThisFileIsCalled` and it's value is the file name:
     "SourceFiles" : [
         {
             "SourceFileLocation" : {
-                "Path" : "/folder${FolderNumber}/*.json",
+                "Path" : "/folder${FolderNumber}/*.json"
             },
             "PathSubs" : {
                 "FolderNumber" : {
