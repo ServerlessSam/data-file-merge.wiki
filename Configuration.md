@@ -175,7 +175,7 @@ Each file contains the key `ThisFileIsCalled` and it's value is the file name:
     "SourceFiles" : [
         {
             "SourceFileLocation" : {
-                "Path" : "/folder1/**.json",
+                "Path" : "/folder1/**.json"
             },
             "SourceFileRoot" : "$.ThisFileIsCalled",
             "DestinationFileContent" : "$.FileNames"
@@ -238,14 +238,14 @@ Each file contains the key `ThisFileIsCalled` and it's value is the file name:
     "SourceFiles" : [
         {
             "SourceFileLocation" : {
-                "Path" : "/folder1/*.json",
+                "Path" : "/folder1/*.json"
             },
             "SourceFileRoot" : "$.ThisFileIsCalled",
             "DestinationFileContent" : "$.FileNames"
         },
         {
             "SourceFileLocation" : {
-                "Path" : "/folder1/subfolder1/*.json",
+                "Path" : "/folder1/subfolder1/*.json"
             },
             "SourceFileRoot" : "$.ThisFileIsCalled",
             "DestinationFileContent" : "$.NestedFileNames"
@@ -310,34 +310,34 @@ Each file contains the key `ThisFileIsCalled` and it's value is the file name:
     "SourceFiles" : [
         {
             "SourceFileLocation" : {
-                "Path" : "/folder${FolderNumber}/*.json"
-            },
-            "PathSubs" : {
-                "FolderNumber" : {
-                    "Type" : "Literal",
-                    "Value" : "1",
+                "Path" : "/folder${FolderNumber}/*.json",
+                "PathSubs" : {
+                    "FolderNumber" : {
+                        "Type" : "Literal",
+                        "Value" : "1"
+                    }
                 }
-            },
+            }
             "SourceFileRoot" : "$.ThisFileIsCalled",
             "DestinationFileContent" : "$.FileNames"
         },
         {
             "SourceFileLocation" : {
                 "Path" : "/folder${FolderNumber}/${SubFolderPrefix}folder${FolderNumber}/*.json",
-            },
-            "PathSubs" : {
-                "FolderNumber" : {
-                    "Type" : "Literal",
-                    "Value" : "1-2-345-once-i-caught-a-fish-alive",
-                    "Regex" : {
-                        "Expression" : "[^-]+?(?=-)",
-                        "CaptureGroup" : 0,
-                },
-                "SubFolderPrefix" : {
-                    "Type" : "Parameter",
-                    "Value" : "Prefix",
-                    "NamingConvention" : "FromPascalToLower"
-                },
+                "PathSubs" : {
+                    "FolderNumber" : {
+                        "Type" : "Literal",
+                        "Value" : "1-2-345-once-i-caught-a-fish-alive",
+                        "Regex" : {
+                            "Expression" : "[^-]+?(?=-)",
+                            "CaptureGroup" : 0
+                    },
+                    "SubFolderPrefix" : {
+                        "Type" : "Parameter",
+                        "Value" : "Prefix",
+                        "NamingConvention" : "FromPascalToLower"
+                    }
+                }
             },
             "SourceFileRoot" : "$.ThisFileIsCalled",
             "DestinationFileContent" : "$.FileNames"
@@ -433,19 +433,19 @@ The `resourceless-template.json` file is an AWS CloudFormation template needing 
     "SourceFiles" : [
         {
             "SourceFileLocation" : {
-                "Path" : "/my-app-iac/resourceless-template.json",
+                "Path" : "/my-app-iac/resourceless-template.json"
             },
             "SourceFileRoot" : "$",
             "DestinationFileContent" : "$"
         },
         {
             "SourceFileLocation" : {
-                "Path" : "/my-app-iac/resources/**/*.json",
+                "Path" : "/my-app-iac/resources/**/*.json"
             },
             "SourceFileRoot" : "$",
             "DestinationFileContent" : "$.Resources"
         }
-     ],
+    ],
     "DestinationFile" : {
         "DestinationFileLocation" : {
             "Path" : "/my-app-iac/complete-template.json"
