@@ -99,7 +99,7 @@ An object who's key represent a string to replace in the corresponding [Path](#f
         "Regex" : <Regex> (optional)
         "NamingConvention" : str (optional)
     },
-    "Sub2" ...
+    "Sub2" : ...
 }
 ```
 
