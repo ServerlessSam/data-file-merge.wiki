@@ -65,7 +65,7 @@ A file location object contains all the information needed to identify one or mo
 * > `/**/bar.py` would find `/foo/bar.py` and `/foo/baz/bar.py`
 
 In addition you can also use [substitution](#filelocationpathsubssubstitutions)
- placeholders which will be substituted when searching for paths. These use the `${<key>}` syntax and the value of `<key>` will correspond to a key from [`PathSub`](#filelocationpathsubssubstitutions). For example:
+ placeholders which will be substituted when searching for paths. These use the `${<key>}` syntax and the value of `<key>` will correspond to a key from [PathSub](#filelocationpathsubssubstitutions). For example:
 
 ```json
 {
