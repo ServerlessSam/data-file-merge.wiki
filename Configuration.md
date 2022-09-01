@@ -463,17 +463,15 @@ A fully functioning CloudFormation template is created at `/my-app-iac/complete-
     "AWSTemplateFormatVersion":"2010-09-09",
     "Description":"This is an example template for data-file-merge",
     "Resources":{
-        {
-            "DfmVpc": {
-                "Type": "AWS::EC2::VPC",
-                "Properties": {
-                    "CidrBlock": "10.0.0.0/20",
-                    "EnableDnsHostnames": true,
-                    "EnableDnsSupport": true
-                }
+        "DfmVpc": {
+            "Type": "AWS::EC2::VPC",
+            "Properties": {
+                "CidrBlock": "10.0.0.0/20",
+                "EnableDnsHostnames": true,
+                "EnableDnsSupport": true
             }
-        },
-        ....
+        }
+    ....
     },
     "Outputs":{}
  }
