@@ -42,7 +42,7 @@ A destination file object contains all the information needed for **dfm** to kno
 ```
 
 ### DestinationFile.DestinationFileLocation
-A [FileLocation](#filelocation) object that points to one destination file for the merge. Currently only supports merging to one file. If the file exists, the merge **will** preserve the existing data within it. **dfm** does not allow data to be overwritten. An error will be thrown. **dfm** supports writing to a brand new file, so the destination file does not need to exist already.
+A [FileLocation](#filelocation) object that points to **one** destination file for the merge. Currently only supports merging to one file. If the file exists, the merge **will** preserve the existing data within it. **dfm** does not allow data to be overwritten. An error will be thrown. **dfm** supports writing to a brand new file, so the destination file does not need to exist already.
 
 See [FileLocation](#filelocation)
 
