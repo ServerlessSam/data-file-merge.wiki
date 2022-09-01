@@ -1,5 +1,5 @@
 # The Data File Merge Config File
-The **dfm** config file defines a set of rules for how you'd like to merge your data files. The file itself has the following structure:
+The **data file merge (dfm)** config file defines a set of rules for how you'd like to merge your data files. The file itself has the following structure:
 ```json
 {
     "SourceFiles" : [
