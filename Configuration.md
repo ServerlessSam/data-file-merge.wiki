@@ -296,7 +296,7 @@ Using parameters, naming convention converters and regex.
 └───folder2
 ```
 
-## Source Files' Content
+### Source Files' Content
 Each file contains the key `ThisFileIsCalled` and it's value is the file name:
 ```json
 {
