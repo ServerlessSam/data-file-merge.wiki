@@ -106,7 +106,7 @@ An object who's key represent a string to replace in the corresponding [Path](#f
 #### FileLocation.PathSubs.Type
 The type of substitution to make. It can be one of the following:
 * `Literal`: Will literally substitute `Value` into the string.
-* `Parameter`: Will substitute in the value of the parameter with the key name `Value`.
+* `Parameter`: Will substitute in the value of the parameter with the key name `Value`. See [CLI Usage](/Usage#as-a-cli-tool) for more information regarding parameters.
 * `Key` (Not supported yet): TBC
 * `Content` (Not supported yet): TBC
 
@@ -353,7 +353,7 @@ Each file contains the key `ThisFileIsCalled` and it's value is the file name:
 
 ### Outcome
 
-When using the following parameters:
+When using the following parameters (see [CLI Usage](/Usage#as-a-cli-tool) if you are unfamiliar with **dfm**'s parameters:
 ```json
 {
     "Prefix" : "Sub"
