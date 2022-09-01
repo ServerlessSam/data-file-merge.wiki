@@ -331,6 +331,7 @@ Each file contains the key `ThisFileIsCalled` and it's value is the file name:
                         "Regex" : {
                             "Expression" : "[^-]+?(?=-)",
                             "CaptureGroup" : 0
+                        }
                     },
                     "SubFolderPrefix" : {
                         "Type" : "Parameter",
