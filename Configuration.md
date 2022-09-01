@@ -8,7 +8,6 @@ The **data file merge (dfm)** config file defines a set of rules for how you'd l
         ...
     ],
     "DestinationFile" : <DestinationFile>
-   }
 }
 ```
 The merging will occur in the order of this list.
