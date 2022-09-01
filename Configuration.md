@@ -51,7 +51,7 @@ A file location object contains all the information needed to identify one or mo
 ```json
 {
     "Path" : str,
-    "PathSubs" : dict
+    "PathSubs" : dict (optional)
     }
 }
 ```
