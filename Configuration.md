@@ -317,7 +317,7 @@ Each file contains the key `ThisFileIsCalled` and it's value is the file name:
                         "Value" : "1"
                     }
                 }
-            }
+            },
             "SourceFileRoot" : "$.ThisFileIsCalled",
             "DestinationFileContent" : "$.FileNames"
         },
