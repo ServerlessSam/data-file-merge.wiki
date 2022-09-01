@@ -11,6 +11,7 @@ The **data file merge (dfm)** config file defines a set of rules for how you'd l
    }
 }
 ```
+The merging will occur in the order of this list.
 
 ## SourceFile
 A source file object contains all the information needed for **dfm** to extract data from one or more data files at a given node:
@@ -24,16 +25,17 @@ A source file object contains all the information needed for **dfm** to extract 
 
 ### SourceFile.SourceFileLocation
 A [FileLocation](#filelocation) object that points to one or more local source files for the merge.
+
 See [FileLocation](#filelocation)
 
 ### SourceFile.SourceFileRoot
-A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node to treat as the root node when extracting data from the source file(s).
+A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node to treat as the root node when extracting data from the source file(s). I.E everything is copied from that node's children recursively.
 
 ### SourceFile.DestinationFileContent
-A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node to treat as the root node when merging extracted data into the destination file.
+A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node to treat as the root node when merging extracted source data into the destination file.
 
 ## DestinationFile
-A destination file object contains all the information needed for **dfm** to write data to a file at a given node:
+A destination file object contains all the information needed for **dfm** to know what file to merge the source data into:
 ```json
 {
     "DestinationFileLocation" : <FileLocation>
@@ -41,6 +43,8 @@ A destination file object contains all the information needed for **dfm** to wri
 ```
 
 ### DestinationFile.DestinationFileLocation
+A [FileLocation](#filelocation) object that points to one destination file for the merge. Currently only supports merging to one file. If the file exists, the merge **will** preserve the existing data within it. **dfm** does not allow data to be overwritten. An error will be thrown. **dfm** supports writing to a brand new file, so the destination file does not need to exist already.
+
 See [FileLocation](#filelocation)
 
 ## FileLocation
@@ -48,7 +52,7 @@ A file location object contains all the information needed to identify one or mo
 ```json
 {
     "Path" : str,
-    "PathSubs" : <Substitutions>
+    "PathSubs" : dict
     }
 }
 ```
@@ -69,11 +73,11 @@ In addition you can also use [substitution](#filelocationpathsubssubstitutions)
     "Path" : "/foo/${Bar}/${Baz}.json",
     "PathSubs" : {
         "Bar" : {
-            "Type" : "Literal,
+            "Type" : "Literal",
             "Value" : "hello",
         },
        "Baz" : {
-            "Type" : "Literal,
+            "Type" : "Literal",
             "Value" : "world",
         }
     }
@@ -83,9 +87,6 @@ In addition you can also use [substitution](#filelocationpathsubssubstitutions)
 would provide the path `/foo/hello/world.json`
 
 ### FileLocation.PathSubs (Optional)
-See [Substitutions](#filelocationpathsubssubstitutions)
-
-#### FileLocation.PathSubs.Substitutions
 An object who's key represent a string to replace in the corresponding [path](#filelocationpath). The value to substitute in is determined in the following order:
 * Initial substitution value is determined using the [type](#filelocationpathsubssubstitutionstype) and [value](#filelocationpathsubssubstitutionsvalue) keys.
 * This value is optionally passed into a regex query and a capture group is extracted if the [regex](#filelocationpathsubssubstitutionsregex) key is present.
@@ -103,17 +104,17 @@ An object who's key represent a string to replace in the corresponding [path](#f
 }
 ```
 
-#### FileLocation.PathSubs.Substitutions.Type
+#### FileLocation.PathSubs.Type
 The type of substitution to make. It can be one of the following:
-* `Literal`: Will literally substitute `value` into the string.
-* `Parameter`: Will substitute in the value of the parameter with the key name `value`.
+* `Literal`: Will literally substitute `Value` into the string.
+* `Parameter`: Will substitute in the value of the parameter with the key name `Value`.
 * `Key` (Not supported yet): TBC
 * `Content` (Not supported yet): TBC
 
-#### FileLocation.PathSubs.Substitutions.Value
-The value is a string which will be used as part of the logic for the corresponding [substitution type](#filelocationpathsubssubstitutionstype)
+#### FileLocation.PathSubs.Value
+The value is a string which will be used as part of the logic for the corresponding [substitution type](#filelocationpathsubstype)
 
-#### FileLocation.PathSubs.Substitutions.Regex (Optional)
+#### FileLocation.PathSubs.Regex (Optional)
 The presence of a `Regex` key will execute a regex query against the current substitution value candidate. A particular named or un-named capture group value is then selected.
 
 ```json
@@ -123,13 +124,13 @@ The presence of a `Regex` key will execute a regex query against the current sub
 }
 ```
 
-#### FileLocation.PathSubs.Substitutions.Regex.Expression
+#### FileLocation.PathSubs.Regex.Expression
 A regex expression to query a string against. It must contain named or un-named capture groups.
 
-#### FileLocation.PathSubs.Substitutions.Regex.CaptureGroup
+#### FileLocation.PathSubs.Regex.CaptureGroup
 The name of the capture group to extract the value from. This can be the string name of a named capture group or the index of an un-named capture group.
 
-### FileLocation.PathSubs.Substitutions.NamingConvention (Optional)
+### FileLocation.PathSubs.NamingConvention (Optional)
 An optional parameter which will convert from one established naming convention to another. The value must be of the form `FromXToY` where the supported conventions are:
 * camelCase
 * PascalCase
@@ -269,7 +270,7 @@ The contents of `/folder2/filenames.json` would become:
         "file011",
         "file012"
     ],
-    "NestedFileNames : [
+    "NestedFileNames" : [
         "file111",
         "file112"
     ]
@@ -327,14 +328,14 @@ Each file contains the key `ThisFileIsCalled` and it's value is the file name:
             },
             "PathSubs" : {
                 "FolderNumber" : {
-                    "Type" : "Literal,
+                    "Type" : "Literal",
                     "Value" : "1-2-345-once-i-caught-a-fish-alive",
                     "Regex" : {
                         "Expression" : "[^-]+?(?=-)",
                         "CaptureGroup" : 0,
                 },
                 "SubFolderPrefix" : {
-                    "Type" : "Parameter,
+                    "Type" : "Parameter",
                     "Value" : "Prefix",
                     "NamingConvention" : "FromPascalToLower"
                 },
@@ -402,7 +403,7 @@ An AWS CloudFormation example
 ```
 
 ### Source Files' Content
-Each resource file contains a dictionary that defines an AWS Cloudformation Resource.
+Each resource file contains a dictionary that defines an AWS Cloudformation Resource:
 ```json
 {
     "DfmVpc": {
@@ -416,7 +417,7 @@ Each resource file contains a dictionary that defines an AWS Cloudformation Reso
 }
 ```
 
-The `resourceless-template.json` file is an AWS CloudFormation template needing resources to populate it.
+The `resourceless-template.json` file is an AWS CloudFormation template needing resources to populate it:
 ```json
 {
     "AWSTemplateFormatVersion":"2010-09-09",
@@ -456,7 +457,7 @@ The `resourceless-template.json` file is an AWS CloudFormation template needing 
 
 ### Outcome
 
-A file is fully functioning CloudFormation template is created at `/my-app-iac/complete-template.json` with the following content:
+A fully functioning CloudFormation template is created at `/my-app-iac/complete-template.json` with the following content:
 
 ```json
 {
