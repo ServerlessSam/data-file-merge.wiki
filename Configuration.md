@@ -57,7 +57,7 @@ A file location object contains all the information needed to identify one or mo
 ```
 
 ### FileLocation.Path
-Path is string containing a complete local path to one or more files. E.g `/foo/bar.py` The string supports [pathlib syntax](https://docs.python.org/3/library/pathlib.html) so the following can also be used:
+`Path` is string containing a complete local path to one or more files. E.g `/foo/bar.py` The string supports [pathlib syntax](https://docs.python.org/3/library/pathlib.html) so the following can also be used:
 * Asterisk wildcarding: e.g:
 * > `/foo/*.py` would find `/foo/bar.py` and `/foo/baz.py`
 * > `/*/bar.py` would find `foo/bar.py` and `/baz/bar.py`
