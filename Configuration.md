@@ -86,9 +86,9 @@ In addition you can also use [substitution](#filelocationpathsubssubstitutions)
 would provide the path `/foo/hello/world.json`
 
 ### FileLocation.PathSubs (Optional)
-An object who's key represent a string to replace in the corresponding [path](#filelocationpath). The value to substitute in is determined in the following order:
-1. Initial substitution value is determined using the [type](#filelocationpathsubssubstitutionstype) and [value](#filelocationpathsubssubstitutionsvalue) keys.
-2. This value is optionally passed into a regex query and a capture group is extracted if the [regex](#filelocationpathsubssubstitutionsregex) key is present.
+An object who's key represent a string to replace in the corresponding [Path](#filelocationpath). The value to substitute in is determined in the following order:
+1. Initial substitution value is determined using the [Type](#filelocationpathsubssubstitutionstype) and [Value](#filelocationpathsubssubstitutionsvalue) keys.
+2. This value is optionally passed into a regex query and a capture group is extracted if the [Regex](#filelocationpathsubssubstitutionsregex) key is present.
 3. This capture group value is optionally converted to a new naming convention  if the [NamingConvention](#filelocationpathsubssubstitutionsnamingconvention) key is present.
  
 ```json
