@@ -23,6 +23,7 @@ A source file object contains all the information needed for **dfm** to extract 
 ```
 
 ### SourceFile.SourceFileLocation
+A [FileLocation](#filelocation) object that points to one or more local source files for the merge.
 See [FileLocation](#filelocation)
 
 ### SourceFile.SourceFileRoot
