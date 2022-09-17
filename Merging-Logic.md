@@ -136,12 +136,12 @@ The Elements of the list being merged in are appended to the original list
     },
     123
   ],
-  "Merging" : [
-    {  // The dict to merge in
+  "Merging" : [  // The dict to merge in
+    {
       "hello" : "world"
     },
     456
-  ]
+  ],
   "Result" : [  // The original list
     "foo",
     {
