@@ -46,7 +46,7 @@ A dict merging into an integer
 }
 ```
 
-# Merging A String Into...
+# Merging Into A String...
 ## A String
 See [default behaviour](#defaultbehaviour)
 
@@ -55,31 +55,14 @@ See [default behaviour](#defaultbehaviour)
 
 ## A List
 The original list is appended by the string.
-```json5
-{
-  "Original" : [  // The original list
-    "foo",
-    {
-      "bar" : "baz"
-    },
-    123
-  ],
-  "Merging" : "hello world", // The string to merge in
-  "Result" : [
-    "foo",
-    {
-      "bar" : "baz"
-    },
-    123,
-    "hello world"
-  ]
-}
-```
 
 ## A Dictionary
 See [default behaviour](#defaultbehaviour)
 
-# Merging An Integer Into...
+## A NoneType
+No effect.
+
+# Merging Into An Integer...
 
 ## A String
 See [default behaviour](#defaultbehaviour)
@@ -120,61 +103,48 @@ The original list is appended by the integer.
 ## A Dictionary
 See [default behaviour](#defaultbehaviour)
 
-# Merging A List Into...
-## A String
-See [default behaviour](#defaultbehaviour)
-## An Integer
-See [default behaviour](#defaultbehaviour)
-## A List
-The Elements of the list being merged in are appended to the original list
-```json5
-{
-  "Original" : [  // The original list
-    "foo",
-    {
-      "bar" : "baz"
-    },
-    123
-  ],
-  "Merging" : [  // The dict to merge in
-    {
-      "hello" : "world"
-    },
-    456
-  ],
-  "Result" : [
-    "foo",
-    {
-      "bar" : "baz"
-    },
-    123,
-    {
-      "hello" : "world"
-    },
-    456
-  ]
-}
-```
-
-## A Dictionary
-See [default behaviour](#defaultbehaviour)
 ## A NoneType
-The list becomes the value
+No effect.
+
+# Merging Into A List...
+Merging anything **except** another list or NoneType into a list will simply append the list with the value being merged in.
 ```json5
 {
-  "Original" : null,  // Original value is null
-  "Merging" : [  // List to merge in
+  "Original" : [  // The original list
     "foo",
     "bar"
   ],
-  "Result" : [  // Result of merge is simply the list merging in
+  "Merging" : "hello, world!", // The string to merge in
+  "Result" : [
+    "foo",
+    "bar",
+    "hello, world!"
+  ]
+}
+```
+Merging in another list instead appends the original list with each element of the list being merged in.
+```json5
+{
+  "Original" : [  // The original list
     "foo",
     "bar"
+  ],
+  "Merging" : "hello, world"  // The list to merge in
+    "hello",
+    "world"
+  ],
+  "Result" : [
+    "foo",
+    "bar",
+    "hello",
+    "world"
   ]
 }
 ```
 
-# Merging A Dictionary Into...
+Merging in NoneType will have no effect. The list will not change.
+
+# Merging Into A Dictionary...
 ## A String
 See [default behaviour](#defaultbehaviour)
 
@@ -182,34 +152,10 @@ See [default behaviour](#defaultbehaviour)
 See [default behaviour](#defaultbehaviour)
 
 ## A List
-The original list is appended by the dictionary.
-```json5
-{
-  "Original" : [  // The original list
-    "foo",
-    {
-      "bar" : "baz"
-    },
-    123
-  ],
-  "Merging" : {  // The dict to merge in
-    "hello" : "world"
-  },
-  "Result" : [
-    "foo",
-    {
-      "bar" : "baz"
-    },
-    123,
-    {
-      "hello" : "world"
-    }
-  ]
-}
-```
+See [default behaviour](#defaultbehaviour)
 
 ## A Dictionary
-Dictionaries are combined. Any comflicting keys will raise an error
+Dictionaries are combined. Any conflicting keys will raise an error
 ```json5
 {
   "Original" : {  // Original dict
@@ -226,7 +172,10 @@ Dictionaries are combined. Any comflicting keys will raise an error
 ```
 
 ## A NoneType
-The dictionary becomes the value
+No effect
+
+# Merging Into A NoneType...
+Merging anything into a NoneType will simply set the merging object as the new value.
 ```json5
 {
   "Original" : null,  // Original value is null
@@ -238,16 +187,3 @@ The dictionary becomes the value
   },
 }
 ```
-
-# Merging A NoneType Into...
-
-## A String
-Nothing happens...
-## An Integer
-Nothing happens...
-## A List
-Nothing happens...
-## A Dictionary
-Nothing happens...
-## A NoneType
-Nothing happens...
