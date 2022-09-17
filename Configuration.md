@@ -62,7 +62,7 @@ A file location object contains all the information needed to identify one or mo
 
 ```json5
 {
-  "Path": "<string>",
+  "Path": <string>,
   "PathSubs": <dict> // (optional)
 }
 ```
