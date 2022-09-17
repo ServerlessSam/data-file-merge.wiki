@@ -3,11 +3,12 @@ The **data file merge (dfm)** config file defines a set of rules for how you'd l
 ```json5
 {
   "SourceFiles": [
-    <SourceFile>,
-    <SourceFile>,
-    <SourceFile>...
+    "<SourceFile>",
+    "<SourceFile>",
+    "<SourceFile>",
+    ...
   ],
-  "DestinationFile": <DestinationFile>
+  "DestinationFile": "<DestinationFile>"
 }
 ```
 
@@ -20,8 +21,8 @@ A source file object contains all the information needed for **dfm** to extract 
 ```json5
 {
   "SourceFileLocation": <FileLocation>,
-  "SourceFileRoot": "<string>",
-  "DestinationFileContent": "<string>"
+  "SourceFileRoot": <string>,
+  "DestinationFileContent": <string>
 }
 ```
 
