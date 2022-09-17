@@ -88,7 +88,7 @@ For example, the configuration below would provide the path `/foo/hello/world.js
 
 ```json5
 {
-  "Path": "/foo/${Bar}/${Baz}.json",
+  "Path": "foo/${Bar}/${Baz}.json",
   "PathSubs": {
     "Bar": {
       "Type": "Literal",
