@@ -87,7 +87,8 @@ See [default behaviour](#defaultbehaviour)
 No effect.
 
 # Merging Into A List...
-Merging anything **except** another list or NoneType into a list will simply append the list with the value being merged in.
+## Anything
+Merging anything **except** another `List` or `NoneType` into a list will simply append the list with the value being merged in.
 ```json5
 {
   "Original" : [  // The original list
