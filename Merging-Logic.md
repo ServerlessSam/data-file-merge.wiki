@@ -65,7 +65,7 @@ The original list is appended by the string.
     123
   ],
   "Merging" : "hello world", // The string to merge in
-  "Result" : [  // The original list
+  "Result" : [
     "foo",
     {
       "bar" : "baz"
@@ -142,7 +142,7 @@ The Elements of the list being merged in are appended to the original list
     },
     456
   ],
-  "Result" : [  // The original list
+  "Result" : [
     "foo",
     {
       "bar" : "baz"
@@ -195,7 +195,7 @@ The original list is appended by the dictionary.
   "Merging" : {  // The dict to merge in
     "hello" : "world"
   },
-  "Result" : [  // The original list
+  "Result" : [
     "foo",
     {
       "bar" : "baz"
