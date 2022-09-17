@@ -14,3 +14,5 @@ Welcome to **data-file-merge**: The open-source tool for programatically merging
 * A set of key-value parameters (optional) - Parameters can be used in path substitution logic to control what files are used in the merge
 
 An example CLI command would be `dfm merge -p key1:value1,key2:value2 <path to config file>`
+
+It can also be used as a python library (see [Python Usage](#Usage)
