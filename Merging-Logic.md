@@ -9,7 +9,7 @@ the following table summarises the behaivior:
 
 | → Merging with \| ↓ Merging into | Str                           | Int                                    | List                                                   | Dict                                                   | None      |
 |----------------------------------|-------------------------------|----------------------------------------|--------------------------------------------------------|--------------------------------------------------------|-----------|
-| String                           | [default](#defaultbehaviour)  | [default behaviour](#defaultbehaviour) | [default](#defaultbehaviour)                           | [default behaviour](#defaultbehaviour)                 | No effect |
+| String                           | [default](#defaultbehaviour)  | [default](#defaultbehaviour) | [default](#defaultbehaviour)                           | [default](#defaultbehaviour)                 | No effect |
 | Integer                          | [default](#defaultbehaviour)  | Value becomes sum of the two ints      | [default](#defaultbehaviour)                           | [default](#defaultbehaviour)                           | No effect |
 | List                             | Append existing list with str | Append existing list with int          | Elements of merging list are appended to original list | Append existing list with int                          | No effect |
 | Dictionary                       | [default](#defaultbehaviour)  | [default](#defaultbehaviour)           | [default](#defaultbehaviour)                           | Dictionaries are merged. Conflicting keys throw errors | No effect |
