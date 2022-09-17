@@ -38,7 +38,7 @@ A string following [json-path](https://github.com/json-path/JsonPath) dollar-not
 
 ### SourceFile.DestinationFileContent
 
-A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node who's value will contain the content merged from source file(s). See [merging logic](merginglogic) for details of how the merge occurs.
+A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node who's value will contain the content merged from source file(s). See [merging logic](/ServerlessSam/data-file-merge/wiki/Merging-Logic) for details of how the merge occurs.
 
 ## DestinationFile
 
@@ -52,7 +52,7 @@ A destination file object contains all the information needed for **dfm** to kno
 
 ### DestinationFile.DestinationFileLocation
 
-A [FileLocation](#filelocation) object that points to **one** destination file for the merge. Currently only supports merging to one file. If the file exists, the merge **will** preserve the existing data within it (see [merging logic](merginglogic). **dfm** supports writing to a brand new file, so the destination file (or desired node) does not need to exist already.
+A [FileLocation](#filelocation) object that points to **one** destination file for the merge. Currently only supports merging to one file. If the file exists, the merge **will** preserve the existing data within it (see [merging logic](/ServerlessSam/data-file-merge/wiki/Merging-Logic). **dfm** supports writing to a brand new file, so the destination file (or desired node) does not need to exist already.
 
 See [FileLocation](#filelocation).
 
