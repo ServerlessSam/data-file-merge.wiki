@@ -11,7 +11,7 @@ the following table summarises the behaivior:
 |----------------------------------|-------------------------------|----------------------------------------|--------------------------------------------------------|--------------------------------------------------------|-----------|
 | String                           | [default](#defaultbehaviour)  | [default](#defaultbehaviour) | [default](#defaultbehaviour)                           | [default](#defaultbehaviour)                 | No effect |
 | Integer                          | [default](#defaultbehaviour)  | Value becomes sum of the two ints      | [default](#defaultbehaviour)                           | [default](#defaultbehaviour)                           | No effect |
-| List                             | Append existing list with str | Append existing list with int          | Elements of merging list are appended to original list | Append existing list with int                          | No effect |
+| List                             | Append existing list with str | Append existing list with int          | Elements of merging list are appended to original list | Append existing list with dict                          | No effect |
 | Dictionary                       | [default](#defaultbehaviour)  | [default](#defaultbehaviour)           | [default](#defaultbehaviour)                           | Dictionaries are merged. Conflicting keys throw errors | No effect |
 | NoneType                         | Str becomes the value         | Int becomes the value                  | List becomes the value                                 | Dict becomes the value                                 | No effect |
 
