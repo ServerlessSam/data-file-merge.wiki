@@ -7,7 +7,7 @@ Data files support 4 types:
 
 the following table summarises the behaivior:
 
-| → Merging with\|↓ Merging into | Str                           | Int                                    | List                                                   | Dict                                                   | None      |
+| → Merging with\| ↓ Merging into | Str                           | Int                                    | List                                                   | Dict                                                   | None      |
 |----------------------------------|-------------------------------|----------------------------------------|--------------------------------------------------------|--------------------------------------------------------|-----------|
 | String                           | [default](#defaultbehaviour)  | [default behaviour](#defaultbehaviour) | [default](#defaultbehaviour)                           | [default behaviour](#defaultbehaviour)                 | No effect |
 | Integer                          | [default](#defaultbehaviour)  | Value becomes sum of the two ints      | [default](#defaultbehaviour)                           | [default](#defaultbehaviour)                           | No effect |
