@@ -3,12 +3,12 @@ The **data file merge (dfm)** config file defines a set of rules for how you'd l
 ```json5
 {
   "SourceFiles": [
-    "<SourceFile>",
-    "<SourceFile>",
-    "<SourceFile>",
+    <SourceFile>,
+    <SourceFile>,
+    <SourceFile>,
     ...
   ],
-  "DestinationFile": "<DestinationFile>"
+  "DestinationFile": <DestinationFile>
 }
 ```
 
