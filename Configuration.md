@@ -34,11 +34,11 @@ See [FileLocation](#filelocation).
 
 ### SourceFile.SourceFileRoot
 
-A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node to treat as the root node when extracting data from the source file(s). I.E everything is copied from that node's children recursively to the destination file.
+A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node to treat as the root node when extracting data from the source file(s). I.E the value of this node will be the content copied to the destination file.
 
 ### SourceFile.DestinationFileContent
 
-A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node to treat as the root node when merging extracted source data into the destination file.
+A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node who's value will contain the content merged from source file(s). See [merging logic](###) for details of how the merge occurs.
 
 ## DestinationFile
 
@@ -52,7 +52,7 @@ A destination file object contains all the information needed for **dfm** to kno
 
 ### DestinationFile.DestinationFileLocation
 
-A [FileLocation](#filelocation) object that points to **one** destination file for the merge. Currently only supports merging to one file. If the file exists, the merge **will** preserve the existing data within it. **dfm** does not allow data to be overwritten. An error will be thrown. **dfm** supports writing to a brand new file, so the destination file does not need to exist already.
+A [FileLocation](#filelocation) object that points to **one** destination file for the merge. Currently only supports merging to one file. If the file exists, the merge **will** preserve the existing data within it (see [merging logic](###). **dfm** supports writing to a brand new file, so the destination file (or desired node) does not need to exist already.
 
 See [FileLocation](#filelocation).
 
@@ -69,13 +69,18 @@ A file location object contains all the information needed to identify one or mo
 
 ### FileLocation.Path
 
-`Path` is string containing a complete local path to one or more files. E.g `/foo/bar.py` The string supports [pathlib syntax](https://docs.python.org/3/library/pathlib.html) so the following can also be used:
+`Path` is string containing a complete local path to one or more files.
+
+***A current limitation is that the string will be prefixed by a leading `/`. This will be resolved in the future and means dfm may not be supported on windows.***
+E.g `foo/bar.py` The string supports [pathlib syntax](https://docs.python.org/3/library/pathlib.html) so the following can also be used:
 
 * Asterisk wildcarding: e.g:
-  * `/foo/*.py` would find `/foo/bar.py` and `/foo/baz.py`
-  * `/*/bar.py` would find `/foo/bar.py` and `/baz/bar.py`
+  * `foo/*.py` would find `/foo/bar.py` and `/foo/baz.py`
+  * `*/bar.py` would find `/foo/bar.py` and `/baz/bar.py`
 * Double asterisk wildcarding: e.g:
-  * `/**/bar.py` would find `/foo/bar.py` and `/foo/baz/bar.py`
+  * `**/bar.py` would find `/foo/bar.py` and `/foo/baz/bar.py`
+
+Note how the leading `/` is added and you shouldn't include it in your path strings.
 
 In addition you can also use [Substitutions](#filelocationpathsubs-optional) placeholders which will be substituted when searching for paths. These use the `${<key>}` syntax and the value of `<key>` will correspond to a key from [PathSub](#filelocationpathsubs-optional).
 
@@ -96,22 +101,23 @@ For example, the configuration below would provide the path `/foo/hello/world.js
   }
 }
 ```
+(More on the meaning of ["Type": "Literal"] can be found in [FileLocation.PathSubs.Type](#filelocationpathsubstype)).
 
 ### FileLocation.PathSubs (Optional)
 
 An object who's key represent a string to replace in the corresponding [Path](#filelocationpath). The value to substitute in is determined in the following order:
 
 1. Initial substitution value is determined using the [Type](#filelocationpathsubstype) and [Value](#filelocationpathsubsvalue) keys.
-1. This value is optionally passed into a regex query and a capture group is extracted if the [Regex](#filelocationpathsubsregex-optional) key is present.
-1. This capture group value is optionally converted to a new naming convention  if the [NamingConvention](#filelocationpathsubsnamingconvention-optional) key is present.
+1. This value is optionally passed into a regex query and a capture group is extracted *if the [Regex](#filelocationpathsubsregex-optional) key is present*.
+1. This capture group value is optionally converted to a new naming convention  *if the [NamingConvention](#filelocationpathsubsnamingconvention-optional) key is present*.
 
 ```json5
 {
   "Sub1": {
-    "Type": "<string>",
-    "Value": "<string>",
-    "Regex": Regex, // (optional)
-    "NamingConvention": "<string>" // (optional)
+    "Type": <string>,
+    "Value": <string>,
+    "Regex": <Regex>, // (optional)
+    "NamingConvention": <string> // (optional)
   },
   "SubN...": ...
 }
@@ -136,8 +142,8 @@ The presence of a `Regex` key will execute a regex query against the current sub
 
 ```json5
 {
-  "Expression": "<string>",
-  "CaptureGroup": StringOrInt
+  "Expression": <string>,
+  "CaptureGroup": <string|int>
 }
 ```
 
@@ -159,361 +165,10 @@ An optional parameter which will convert from one established naming convention 
 * UPPERCASE
 * lowercase
 
-e.g `FromCamelToUpper` or `FromPacalToSnake`
+e.g `FromCamelToUpper` or `FromPacalToSnake` etc
 
 ---
 
 ## Examples
 
-Below are several example directory structures, contexts, configurations, and results.
-
-### Example 1
-
-A generic example.
-
-#### Directory Structure
-
-```plain
-/example1
-│
-└───folder1
-│   │   file011.json
-│   │   file012.json
-│   │
-│   └───subfolder1
-│       │   file111.json
-│       │   file112.json
-│   
-└───folder2
-```
-
-#### Source Files' Content
-
-Each file contains the key `ThisFileIsCalled` and it's value is the file name:
-
-```json5
-{
-  "ThisFileIsCalled": "fileXXX"
-}
-```
-
-#### Config file
-
-```json5
-{
-  "SourceFiles": [
-    {
-      "SourceFileLocation": {
-        "Path": "/folder1/**.json"
-      },
-      "SourceFileRoot": "$.ThisFileIsCalled",
-      "DestinationFileContent": "$.FileNames"
-    }
-  ],
-  "DestinationFile": {
-    "DestinationFileLocation": {
-      "Path": "/folder2/filenames.json"
-    }
-  }
-}
-```
-
-#### Outcome
-
-The contents of `/folder2/filenames.json` would become:
-
-```json5
-{
-  "FileNames": [
-    "file011",
-    "file012",
-    "file111",
-    "file112"
-  ]
-}
-```
-
-### Example 2
-
-Merging different source files to different nodes in the destination file.
-
-#### Directory Structure
-
-```plain
-/example1
-│
-└───folder1
-│   │   file011.json
-│   │   file012.json
-│   │
-│   └───subfolder1
-│       │   file111.json
-│       │   file112.json
-│   
-└───folder2
-```
-
-#### Source Files' Content
-
-Each file contains the key `ThisFileIsCalled` and it's value is the file name:
-
-```json5
-{
-  "ThisFileIsCalled": "fileXXX"
-}
-```
-
-#### Config file
-
-```json5
-{
-  "SourceFiles": [
-    {
-      "SourceFileLocation": {
-        "Path": "/folder1/*.json"
-      },
-      "SourceFileRoot": "$.ThisFileIsCalled",
-      "DestinationFileContent": "$.FileNames"
-    },
-    {
-      "SourceFileLocation": {
-        "Path": "/folder1/subfolder1/*.json"
-      },
-      "SourceFileRoot": "$.ThisFileIsCalled",
-      "DestinationFileContent": "$.NestedFileNames"
-    }
-  ],
-  "DestinationFile": {
-    "DestinationFileLocation": {
-      "Path": "/folder2/filenames.json"
-    }
-  }
-}
-```
-
-#### Outcome
-
-The contents of `/folder2/filenames.json` would become:
-
-```json5
-{
-  "FileNames": [
-    "file011",
-    "file012"
-  ],
-  "NestedFileNames": [
-    "file111",
-    "file112"
-  ]
-}
-```
-
-### Example 3
-
-Using parameters, naming convention converters and regex.
-
-#### Directory Structure
-
-```plain
-/example1
-│
-└───folder1
-│   │   file011.json
-│   │   file012.json
-│   │
-│   └───subfolder1
-│       │   file111.json
-│       │   file112.json
-│   
-└───folder2
-```
-
-#### Source Files' Content
-
-Each file contains the key `ThisFileIsCalled` and it's value is the file name:
-
-```json5
-{
-  "ThisFileIsCalled": "fileXXX"
-}
-```
-
-#### Config file
-
-```json5
-{
-  "SourceFiles": [
-    {
-      "SourceFileLocation": {
-        "Path": "/folder${FolderNumber}/*.json",
-        "PathSubs": {
-          "FolderNumber": {
-            "Type": "Literal",
-            "Value": "1"
-          }
-        }
-      },
-      "SourceFileRoot": "$.ThisFileIsCalled",
-      "DestinationFileContent": "$.FileNames"
-    },
-    {
-      "SourceFileLocation": {
-        "Path": "/folder${FolderNumber}/${SubFolderPrefix}folder${FolderNumber}/*.json",
-        "PathSubs": {
-          "FolderNumber": {
-            "Type": "Literal",
-            "Value": "1-2-345-once-i-caught-a-fish-alive",
-            "Regex": {
-              "Expression": "[^-]+?(?=-)",
-              "CaptureGroup": 0
-            }
-          },
-          "SubFolderPrefix": {
-            "Type": "Parameter",
-            "Value": "Prefix",
-            "NamingConvention": "FromPascalToLower"
-          }
-        }
-      },
-      "SourceFileRoot": "$.ThisFileIsCalled",
-      "DestinationFileContent": "$.FileNames"
-    }
-  ],
-  "DestinationFile": {
-    "DestinationFileLocation": {
-      "Path": "/folder2/filenames.json"
-    }
-  }
-}
-```
-
-#### Outcome
-
-When using the following parameters (see [CLI Usage](/ServerlessSam/data-file-merge/wiki/Usage#as-a-cli-tool) if you are unfamiliar with **dfm**'s parameters:
-
-```json5
-{
-  "Prefix": "Sub"
-}
-```
-
-The contents of `/folder2/filenames.json` would become:
-
-```json5
-{
-  "FileNames": [
-    "file011",
-    "file012"
-  ],
-  "NestedFileNames": [
-    "file111",
-    "file112"
-  ]
-}
-```
-
-### Example 4
-
-An AWS CloudFormation example
-
-#### Directory Structure
-
-```plain
-/my-app-iac
-└───resources
-│   └───ec2
-│   │    └───vpc
-│   │    │    └───vpc.json
-│   │    └───subnet
-│   │    │    └───publicSubnet.json
-│   │    │    └───privateSubnet.json
-│   │    └───instance
-│   │    │    └───my-app-server.json
-│   └───iam
-│        └───role 
-│   │    │    └───my-app-server-role.json
-│   └───s3
-│        └───bucket
-│   │    │    └───my-app-bucket.json
-│   │    │
-└───resourceless-template.json
-```
-
-#### Source Files' Content
-
-Each resource file contains a dictionary that defines an AWS Cloudformation Resource:
-
-```json5
-{
-  "DfmVpc": {
-    "Type": "AWS::EC2::VPC",
-    "Properties": {
-      "CidrBlock": "10.0.0.0/20",
-      "EnableDnsHostnames": true,
-      "EnableDnsSupport": true
-    }
-  }
-}
-```
-
-The `resourceless-template.json` file is an AWS CloudFormation template needing resources to populate it:
-
-```json5
-{
-  "AWSTemplateFormatVersion":"2010-09-09",
-  "Description":"This is an example template for data-file-merge",
-  "Resources":{},
-  "Outputs":{}
-}
-```
-
-#### Config File
-
-```json5
-{
-  "SourceFiles": [
-    {
-      "SourceFileLocation": {
-        "Path": "/my-app-iac/resourceless-template.json"
-      },
-      "SourceFileRoot": "$",
-      "DestinationFileContent": "$"
-    },
-    {
-      "SourceFileLocation": {
-        "Path": "/my-app-iac/resources/**/*.json"
-      },
-      "SourceFileRoot": "$",
-      "DestinationFileContent": "$.Resources"
-    }
-  ],
-  "DestinationFile": {
-    "DestinationFileLocation": {
-      "Path": "/my-app-iac/complete-template.json"
-    }
-  }
-}
-```
-
-#### Outcome
-
-A fully functioning CloudFormation template is created at `/my-app-iac/complete-template.json` with the following content:
-
-```json5
-{
-  "AWSTemplateFormatVersion":"2010-09-09",
-  "Description":"This is an example template for data-file-merge",
-  "Resources":{
-    "DfmVpc": {
-      "Type": "AWS::EC2::VPC",
-      "Properties": {
-        "CidrBlock": "10.0.0.0/20",
-        "EnableDnsHostnames": true,
-        "EnableDnsSupport": true
-      }
-    },
-    ...
-  },
-  "Outputs":{}
-}
-```
+See the [dfm-examples](https://github.com/ServerlessSam/dfm-examples) repo
