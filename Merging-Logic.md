@@ -79,26 +79,6 @@ The resulting integer is the sum of the orginal and merging integers.
 
 ## A List
 The original list is appended by the integer.
-```json5
-{
-  "Original" : [  // The original list
-    "foo",
-    {
-      "bar" : "baz"
-    },
-    123
-  ],
-  "Merging" : 456, // The int to merge in
-  "Result" : [  // The original list
-    "foo",
-    {
-      "bar" : "baz"
-    },
-    123,
-    456
-  ]
-}
-```
 
 ## A Dictionary
 See [default behaviour](#defaultbehaviour)
