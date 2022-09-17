@@ -15,8 +15,6 @@ the following table summarises the behaivior:
 | Dictionary                       | [default](#defaultbehaviour)  | [default](#defaultbehaviour)           | [default](#defaultbehaviour)                           | Dictionaries are merged. Conflicting keys throw errors | No effect |
 | NoneType                         | Str becomes the value         | Int becomes the value                  | List becomes the value                                 | Dict becomes the value                                 | No effect |
 
-The following is the merging logic that dfm uses.
-
 # Default Behaviour
 The initial value is converted into a list (with the original value being at index `0`) and the list is appended by the merging object.
 ## Examples
