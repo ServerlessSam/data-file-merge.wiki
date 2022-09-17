@@ -156,6 +156,7 @@ Dictionaries are combined. Any conflicting keys will raise an error
 No effect
 
 # Merging Into A NoneType...
+## Anything
 Merging anything into a NoneType will simply set the merging object as the new value.
 ```json5
 {
