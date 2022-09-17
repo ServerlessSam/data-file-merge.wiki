@@ -126,10 +126,53 @@ See [default behaviour](#defaultbehaviour)
 ## An Integer
 See [default behaviour](#defaultbehaviour)
 ## A List
+The Elements of the list being merged in are appended to the original list
+```json5
+{
+  "Original" : [  // The original list
+    "foo",
+    {
+      "bar" : "baz"
+    },
+    123
+  ],
+  "Merging" : [
+    {  // The dict to merge in
+      "hello" : "world"
+    },
+    456
+  ]
+  "Result" : [  // The original list
+    "foo",
+    {
+      "bar" : "baz"
+    },
+    123,
+    {
+      "hello" : "world"
+    },
+    456
+  ]
+}
+```
 
 ## A Dictionary
 See [default behaviour](#defaultbehaviour)
 ## A NoneType
+The list becomes the value
+```json5
+{
+  "Original" : null,  // Original value is null
+  "Merging" : [  // List to merge in
+    "foo",
+    "bar"
+  ],
+  "Result" : [  // Result of merge is simply the list merging in
+    "foo",
+    "bar"
+  ]
+}
+```
 
 # Merging A Dictionary Into...
 ## A String
@@ -166,8 +209,35 @@ The original list is appended by the dictionary.
 ```
 
 ## A Dictionary
+Dictionaries are combined. Any comflicting keys will raise an error
+```json5
+{
+  "Original" : {  // Original dict
+    "foo" : "bar"
+  },
+  "Merging" : {  // Dict to merge in
+    "hello" : "world"
+  },
+  "Result" : {
+    "foo" : "bar",
+    "hello" : "world"
+  }
+}
+```
 
 ## A NoneType
+The dictionary becomes the value
+```json5
+{
+  "Original" : null,  // Original value is null
+  "Merging" : {  // Dict to merge in
+    "foo" : "bar"
+  },
+  "Result" : {  // Result is simply the dict being merged in
+    "foo" : "bar"
+  },
+}
+```
 
 # Merging A NoneType Into...
 
