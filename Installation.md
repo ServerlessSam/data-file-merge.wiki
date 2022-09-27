@@ -1,6 +1,6 @@
 # As A CLI Tool
 ## Pre-complied Binary
-Each [release of dfm](https://github.com/ServerlessSam/data-file-merge/releases) comes with a CLI binary for [Windows](, Mac and Linux.
+Each [release of dfm](https://github.com/ServerlessSam/data-file-merge/releases) comes with a CLI binary for Windows, Mac and Linux.
 Download the CLI file required for your operating system.
 Finally, make sure that the **dfm** binary is available on your `PATH`. This process will differ depending on your operating system.
 ### Mac or Linux
