@@ -5,9 +5,13 @@ Download the CLI file required for your operating system.
 Finally, make sure that the **dfm** binary is available on your `PATH`. This process will differ depending on your operating system.
 ### Mac or Linux
 Print a colon-separated list of locations in your `PATH`.
-`$ echo $PATH`
+```
+$ echo $PATH
+```
 Move the **dfm** binary to one of the listed locations. This command assumes that the binary is currently in your downloads folder and that your PATH includes /usr/local/bin, but you can customize it if your locations are different.
-`$ mv ~/Downloads/dfm-cli-mac /usr/local/bin/`
+```
+$ mv ~/Downloads/dfm-cli-mac /usr/local/bin/
+```
 For more detail about adding binaries to your path, see [this Stack Overflow article](https://stackoverflow.com/questions/14637979/how-to-permanently-set-path-on-linux).
 
 ### Windows
