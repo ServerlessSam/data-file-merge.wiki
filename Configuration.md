@@ -69,7 +69,7 @@ A file location object contains all the information needed to identify one or mo
 
 ### FileLocation.Path
 
-`Path` is string containing a complete local path to one or more files. E.g `foo/bar.py`.
+`Path` is string containing the sub-section of a local path to one or more files. E.g `foo/bar.py`.
 This sub-section of a path will be appended to the value set in the `DFM_ROOT_PATH` env var. Note you do not need a trailing `/` in the env var value, nor do you need a `/` prefix in your `Path` value.
 
 
