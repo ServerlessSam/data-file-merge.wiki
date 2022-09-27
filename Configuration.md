@@ -73,9 +73,9 @@ A file location object contains all the information needed to identify one or mo
 This sub-section of a path will be appended to the value set in the `DFM_ROOT_PATH` env var. Note you do not need a trailing `/` in the env var value, nor do you need a `/` prefix in your `Path` value.
 
 
-The string supports [pathlib syntax](https://docs.python.org/3/library/pathlib.html) so the following can also be used:
+The string supports [pathlib syntax](https://docs.python.org/3/library/pathlib.html) so the following can also be used (`DFM_ROOT_PATH=/`) :
 
-* Asterisk wildcarding (`DFM_ROOT_PATH=/`): e.g:
+* Asterisk wildcarding: e.g:
   * `foo/*.py` would find `/foo/bar.py` and `/foo/baz.py`
   * `*/bar.py` would find `/foo/bar.py` and `/baz/bar.py`
 * Double asterisk wildcarding: e.g:
