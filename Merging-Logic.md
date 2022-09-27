@@ -72,7 +72,7 @@ The resulting integer is the sum of the orginal and merging integers.
 ```json5
 {
   "Original" : 10,  // The original int
-  "MergingIn" : 5,  // The int to merge in
+  "Merging" : 5,  // The int to merge in
   "Result" : 15
 }
 ```
