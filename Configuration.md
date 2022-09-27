@@ -69,19 +69,17 @@ A file location object contains all the information needed to identify one or mo
 
 ### FileLocation.Path
 
-`Path` is string containing a complete local path to one or more files. E.g `foo/bar.py`
+`Path` is string containing a complete local path to one or more files. E.g `foo/bar.py`.
+This sub-section of a path will be appended to the value set in the `DFM_ROOT_PATH` env var. Note you do not need a trailing `/` in the env var value, nor do you need a `/` prefix in your `Path` value.
 
-***A current limitation is that the string will be prefixed by a leading `/`. This will be resolved in the future and means dfm may not be supported on windows.***
 
 The string supports [pathlib syntax](https://docs.python.org/3/library/pathlib.html) so the following can also be used:
 
-* Asterisk wildcarding: e.g:
+* Asterisk wildcarding (`DFM_ROOT_PATH=/`): e.g:
   * `foo/*.py` would find `/foo/bar.py` and `/foo/baz.py`
   * `*/bar.py` would find `/foo/bar.py` and `/baz/bar.py`
 * Double asterisk wildcarding: e.g:
   * `**/bar.py` would find `/foo/bar.py` and `/foo/baz/bar.py`
-
-Note how the leading `/` is added and you shouldn't include it in your path strings.
 
 In addition you can also use [Substitutions](#filelocationpathsubs-optional) placeholders which will be substituted when searching for paths. These use the `${<key>}` syntax and the value of `<key>` will correspond to a key from [PathSub](#filelocationpathsubs-optional).
 
