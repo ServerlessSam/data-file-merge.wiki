@@ -54,7 +54,7 @@ See [default behaviour](#defaultbehaviour)
 See [default behaviour](#defaultbehaviour)
 
 ## A List
-The original list is appended by the string.
+See [default behaviour](#defaultbehaviour)
 
 ## A Dictionary
 See [default behaviour](#defaultbehaviour)
@@ -78,7 +78,7 @@ The resulting integer is the sum of the orginal and merging integers.
 ```
 
 ## A List
-The original list is appended by the integer.
+See [default behaviour](#defaultbehaviour)
 
 ## A Dictionary
 See [default behaviour](#defaultbehaviour)
@@ -110,7 +110,7 @@ Merging in another list instead appends the original list with each element of t
     "foo",
     "bar"
   ],
-  "Merging" : "hello, world"  // The list to merge in
+  "Merging" : [  // The list to merge in
     "hello",
     "world"
   ],
