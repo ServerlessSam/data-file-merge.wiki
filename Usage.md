@@ -1,6 +1,6 @@
 # Prerequisites
 
-* See [installation]() for detailed instructions on how to set up **dfm**.
+* See [installation](https://github.com/ServerlessSam/data-file-merge/wiki/Installation) for detailed instructions on how to set up **dfm**.
 * You will also need to set the `DFM_ROOT_PATH` environment variable, otherwise it will default to `/` or `c://` based on your OS.
 
 
