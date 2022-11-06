@@ -2,9 +2,9 @@
 
 * See [installation](https://github.com/ServerlessSam/data-file-merge/wiki/Installation) for detailed instructions on how to set up **dfm**.
 * You will also need to set the *root path* for your usage. The root path will prefix all file paths specified in your config file. This allows *dfm* to be run from multiple places using the same config file, setting the root path required for each machine. This can be done in one of three ways:
-** Pass in the root path as `-r` or `--root-path` in your CLI invocation. This overrides the following two methods.
-** Set the `DFM_ROOT_PATH` environment variable.
-** If you do not complete one of the two above points, *dfm* will default to use `/` or `c://` based on your OS as the root path.
+> * Pass in the root path as `-r` or `--root-path` in your CLI invocation. This overrides the following two methods.
+> * Set the `DFM_ROOT_PATH` environment variable.
+> * If you do not complete one of the two above points, *dfm* will default to use `/` or `c://` based on your OS as the root path.
 
 
 # As a CLI Tool
