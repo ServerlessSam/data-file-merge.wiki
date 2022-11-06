@@ -15,7 +15,7 @@ Optionally you can pass parameters into the merge command. Parameters can be use
 
 For example you could also use the following command: `dfm merge -p foo=bar,hello=world /files/dfm-config.json`
 
-Optionally you can also set your *root path* at invocation time using the `-r` or `--root-path` flags, followed by the desired path.
+Optionally you can also set your **root path** at invocation time using the `-r` or `--root-path` flags, followed by the desired path. E.g `dfm merge -r /foo/bar`. Trailing slashes are ignored
 
 # As a Python Package
 
