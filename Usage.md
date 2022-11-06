@@ -17,6 +17,11 @@ For example you could also use the following command: `dfm merge -p foo=bar,hell
 
 Optionally you can also set your **root path** at invocation time using the `-r` or `--root-path` flags, followed by the desired path. E.g `dfm merge -r /foo/bar /files/dfm-config.json`. Trailing slashes are ignored
 
+## More on the Root Path
+**Dfm** requires a root path to be specified. This is for the following reasons:
+* It allows config files to be used by multiple machines. If config files contained full file paths, your entire drive setup would need to be matched by a second machine.
+* It will improve the application's performance because less files will need to be traversed when looking for files to merge from/to.
+
 # As a Python Package
 
 ...
