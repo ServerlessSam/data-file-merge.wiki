@@ -21,8 +21,8 @@ A source file object contains all the information needed for **dfm** to extract 
 ```json5
 {
   "SourceFileLocation": <FileLocation>,
-  "SourceFileRoot": <string>,
-  "DestinationFileContent": <string>
+  "SourceFileNode": <string>,
+  "DestinationFileNode": <string>
 }
 ```
 
@@ -32,11 +32,11 @@ A [FileLocation](#filelocation) object that points to one or more local source f
 
 See [FileLocation](#filelocation).
 
-### SourceFile.SourceFileRoot
+### SourceFile.SourceFileNode
 
 A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node to treat as the root node when extracting data from the source file(s). I.E the value of this node will be the content copied to the destination file.
 
-### SourceFile.DestinationFileContent
+### SourceFile.DestinationFileNode
 
 A string following [json-path](https://github.com/json-path/JsonPath) dollar-notation syntax. The [json-path](https://github.com/json-path/JsonPath) points to the node who's value will contain the content merged from source file(s). See [merging logic](/ServerlessSam/data-file-merge/wiki/Merging-Logic) for details of how the merge occurs.
 
