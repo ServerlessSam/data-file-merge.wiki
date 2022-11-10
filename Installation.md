@@ -40,4 +40,5 @@ options:
 ```
 
 # As a Python Package
-...
+
+**Dfm** is available on [PyPi](https://pypi.org/project/data-file-merge/) and can be installed via `pip install data-file-merge`
