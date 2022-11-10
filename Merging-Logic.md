@@ -12,7 +12,7 @@ the following table summarises the behaivior:
 | String                           | [default](#defaultbehaviour)  | [default](#defaultbehaviour) | [default](#defaultbehaviour)                           | [default](#defaultbehaviour)                 | No effect |
 | Integer                          | [default](#defaultbehaviour)  | Value becomes sum of the two ints      | [default](#defaultbehaviour)                           | [default](#defaultbehaviour)                           | No effect |
 | List                             | Append existing list with str | Append existing list with int          | Elements of merging list are appended to original list | Append existing list with dict                          | No effect |
-| Dictionary                       | [default](#defaultbehaviour)  | [default](#defaultbehaviour)           | [default](#defaultbehaviour)                           | Dictionaries are merged. Conflicting keys throw errors | No effect |
+| Dictionary                       | [default](#defaultbehaviour)  | [default](#defaultbehaviour)           | [default](#defaultbehaviour)                           | Dictionaries are merged. Any conflicting keys will recursively merge their values | No effect |
 | NoneType                         | Str becomes the value         | Int becomes the value                  | List becomes the value                                 | Dict becomes the value                                 | No effect |
 
 # Default Behaviour
@@ -136,7 +136,7 @@ See [default behaviour](#defaultbehaviour)
 See [default behaviour](#defaultbehaviour)
 
 ## A Dictionary
-Dictionaries are combined. Any conflicting keys will raise an error
+Dictionaries are combined. Any conflicting keys will recursively merge the values of those keys using the same **dfm** merging logic.
 ```json5
 {
   "Original" : {  // Original dict
